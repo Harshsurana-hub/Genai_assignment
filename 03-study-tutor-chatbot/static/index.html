@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySpark — Quick AI Tutor</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div>
+        <span class="tag">BENTO STUDY WORKSPACE</span>
+        <h1>StudySpark</h1>
+        <p>1-line answers &amp; structured study cards with SQLite session memory</p>
+      </div>
+      <div class="controls">
+        <input type="text" id="sessionInput" value="study_1" title="Session ID" />
+        <button id="clearBtn" class="btn-ghost">Reset Session</button>
+        <label class="upload-pill">
+          + Upload PDF
+          <input type="file" id="pdfUpload" accept=".pdf" hidden />
+        </label>
+      </div>
+    </header>
+
+    <main id="chatStream" class="chat-stream"></main>
+
+    <form id="askForm" class="composer">
+      <input
+        type="text"
+        id="questionInput"
+        placeholder="Ask a quick question or request a comparison / steps card..."
+        required
+      />
+      <button type="submit" class="btn-send">Ask Tutor</button>
+    </form>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

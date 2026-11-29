@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntelliDoc — Hybrid Research RAG</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">DBSF + LSA</span>
+        <h1>IntelliDoc</h1>
+        <p>TF-IDF + Semantic SVD Research Engine</p>
+      </div>
+
+      <section class="panel">
+        <h2>Upload Document</h2>
+        <p class="muted">Supports PDF, DOCX, TXT, MD</p>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md" />
+        <button id="uploadBtn" class="btn-primary">Index Document</button>
+        <div id="uploadStatus" class="status-text"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Indexed Library</h2>
+        <ul id="docList" class="doc-list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Retrieval Settings</h2>
+        <label class="field-label">Mode
+          <select id="modeSelect">
+            <option value="hybrid" selected>Hybrid (DBSF Fusion)</option>
+            <option value="lexical">Lexical (TF-IDF)</option>
+            <option value="semantic">Semantic (LSA / SVD)</option>
+          </select>
+        </label>
+        <label class="field-label">Semantic Weight (α): <span id="alphaVal">0.55</span>
+          <input type="range" id="alphaRange" min="0" max="1" step="0.05" value="0.55" />
+        </label>
+        <label class="field-label">Top-K Passages
+          <input type="number" id="topKInput" min="1" max="12" value="5" />
+        </label>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="tabs">
+          <button class="tab active" data-tab="searchTab">Research Q&amp;A</button>
+          <button class="tab" data-tab="evalTab">Evaluation Benchmark</button>
+        </div>
+        <div id="healthBadge" class="health-badge">Connecting...</div>
+      </header>
+
+      <section id="searchTab" class="tab-content active">
+        <form id="queryForm" class="search-bar">
+          <input
+            type="text"
+            id="queryInput"
+            placeholder="Ask a question across your indexed documents (e.g., What are the red flag signs of anaphylaxis?)..."
+            required
+          />
+          <button type="submit" class="btn-primary">Search &amp; Synthesize</button>
+        </form>
+
+        <div id="answerCard" class="card hidden">
+          <div class="card-header">
+            <span class="pill" id="groundingPill">Grounded</span>
+            <span class="muted" id="metaInfo"></span>
+          </div>
+          <div id="answerBody" class="answer-body"></div>
+        </div>
+
+        <div id="citationsContainer" class="citations"></div>
+      </section>
+
+      <section id="evalTab" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h2>Retrieval Quality Comparison (Precision@K, Recall@K, MRR, NDCG@K)</h2>
+            <button id="runEvalBtn" class="btn-primary">Run Benchmark</button>
+          </div>
+          <div id="evalResults" class="eval-grid">
+            <p class="muted">Click "Run Benchmark" to compare Hybrid DBSF vs Lexical TF-IDF vs Semantic LSA.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

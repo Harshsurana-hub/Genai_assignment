@@ -1,0 +1,169 @@
+:root {
+  --bg: #0b1117;
+  --surface: #131c26;
+  --surface-alt: #1a2634;
+  --border: #263649;
+  --text: #e6edf3;
+  --muted: #8b9bb0;
+  --accent: #14b8a6;
+  --accent-hover: #0d9488;
+  --warn: #f59e0b;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brand h1 { margin: 6px 0 2px; font-size: 1.5rem; }
+.brand p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.brand-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(20, 184, 166, 0.15);
+  color: var(--accent);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.panel {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.panel h2 { margin: 0 0 8px; font-size: 0.95rem; }
+.muted { color: var(--muted); font-size: 0.82rem; }
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+select, input[type="number"], input[type="text"], input[type="file"] {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #042f2e;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+.doc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.doc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+}
+.doc-del {
+  background: transparent;
+  color: #f87171;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.workspace { padding: 24px 32px; display: flex; flex-direction: column; gap: 20px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.tabs { display: flex; gap: 10px; }
+.tab {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.tab.active { background: var(--surface-alt); color: var(--text); border-color: var(--accent); }
+.health-badge { font-size: 0.8rem; color: var(--accent); }
+
+.tab-content { display: none; flex-direction: column; gap: 18px; }
+.tab-content.active { display: flex; }
+
+.search-bar { display: flex; gap: 10px; }
+.search-bar input { flex: 1; padding: 12px 14px; font-size: 0.95rem; }
+.search-bar button { margin-top: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+.hidden { display: none; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(20, 184, 166, 0.15);
+  color: var(--accent);
+}
+.pill.warn { background: rgba(245, 158, 11, 0.18); color: var(--warn); }
+.answer-body { line-height: 1.6; white-space: pre-wrap; }
+
+.citations { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.citation-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 0.85rem;
+}
+.score-bar { height: 5px; background: var(--bg); border-radius: 4px; overflow: hidden; margin: 8px 0; }
+.score-fill { height: 100%; background: var(--accent); }
+
+.eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+.eval-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.eval-box h3 { margin: 0 0 8px; text-transform: uppercase; font-size: 0.85rem; color: var(--accent); }
+.status-text { margin-top: 8px; font-size: 0.8rem; color: var(--accent); }
