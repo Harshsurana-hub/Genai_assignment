@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitaGuide AI — Bhagavad-Gita RAG Chatbot</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon" aria-hidden="true">🪷</span>
+      <span class="logo-text">GitaGuide AI</span>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Sample questions">
+      <p class="nav-label">Try Asking</p>
+      <button type="button" class="quick-btn" data-q="What is Karma-yoga according to the Bhagavad-Gita?">Karma-yoga &amp; Selfless Action</button>
+      <button type="button" class="quick-btn" data-q="What does Krishna say about controlling the restless mind?">Controlling the Mind</button>
+      <button type="button" class="quick-btn" data-q="What are the three modes (Gunas) of material nature?">Three Modes (Gunas)</button>
+      <button type="button" class="quick-btn" data-q="Why does Arjuna hesitate to fight in Chapter 1?">Arjuna's Dilemma</button>
+      <button type="button" class="quick-btn" data-q="What are the marks of a Self-realized person?">Self-realized Person</button>
+      <button type="button" class="quick-btn" data-q="What is the path of devotion (Bhakti) in Chapter 12?">Path of Devotion</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-badge" id="status-badge">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-text" id="status-text">Connecting...</span>
+      </div>
+      <p class="powered-by">Gemini + ChromaDB RAG</p>
+    </div>
+  </aside>
+
+  <main class="chat-main">
+    <header class="chat-header">
+      <div>
+        <h1>GitaGuide AI</h1>
+        <p>Ask questions grounded in the English Bhagavad-Gita PDF</p>
+      </div>
+      <button type="button" class="clear-btn" id="clear-btn">Clear</button>
+    </header>
+
+    <section class="chat-messages" id="chat-messages" aria-live="polite">
+      <div class="welcome-card" id="welcome-card">
+        <h2>Welcome to GitaGuide AI</h2>
+        <p>This chatbot uses Retrieval-Augmented Generation (RAG) over the Bhagavad-Gita PDF to answer your questions with relevant passages and verse references.</p>
+      </div>
+    </section>
+
+    <form class="chat-input-bar" id="chat-form">
+      <label for="chat-input" class="visually-hidden">Ask a question about the Bhagavad-Gita</label>
+      <textarea
+        id="chat-input"
+        rows="1"
+        placeholder="Ask a question about the Bhagavad-Gita..."
+        required
+      ></textarea>
+      <button type="submit" id="send-button">Send</button>
+    </form>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
